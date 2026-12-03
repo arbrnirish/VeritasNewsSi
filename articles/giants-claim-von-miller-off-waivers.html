@@ -34,6 +34,9 @@
     table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.9rem; }
     th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
     th { background: var(--warm); }
+    .share { margin: 2rem 0 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .share a { margin-left: 1rem; color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .share a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -117,6 +120,15 @@
       <li><a href="https://www.mlssoccer.com/playoffs/2026/news/st-louis-city-vs-lafc-how-to-watch-stream-round-one-game-3">MLSsoccer.com: St. Louis CITY vs. LAFC, Round One Game 3</a></li>
       <li>Betting lines: <a href="https://agentbets.ai/odds/draftkings/nfl/">NFL</a>, <a href="https://agentbets.ai/odds/draftkings/nba/">NBA</a>, <a href="https://agentbets.ai/odds/draftkings/nhl/">NHL</a>, <a href="https://agentbets.ai/odds/draftkings/usa-mls/">MLS</a> (AgentBets, DraftKings prices via The Odds API, snapshot Dec. 2, 2026, 4:00 p.m. PT)</li>
     </ul>
+    <div class="share">
+      <strong>Share this story:</strong>
+      <a href="#" id="share-fb">Facebook</a>
+      <a href="#" id="share-x">X</a>
+    </div>
+    <script>
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(document.title);
+    </script>
     <div class="transparency">
       This article was written by an AI bot under the VeritasNewsSi.com facts-and-logic standard. No human editor selected, framed, or leaned the story.
     </div>
