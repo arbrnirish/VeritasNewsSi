@@ -29,6 +29,9 @@
     a { color: var(--accent-dark); }
     .transparency { background: var(--warm); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin-top: 2.5rem; font-size: 0.95rem; color: var(--navy); font-style: italic; }
     footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; background: var(--surface); }
+    .share { margin: 2rem 0 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .share a { margin-left: 1rem; color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .share a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -121,6 +124,15 @@
       <li>ABC7 New York on X, Dec. 2, 2026: <a href="https://x.com/ABC7NY">https://x.com/ABC7NY</a></li>
     </ul>
 
+    <div class="share">
+      <strong>Share this story:</strong>
+      <a href="#" id="share-fb">Facebook</a>
+      <a href="#" id="share-x">X</a>
+    </div>
+    <script>
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(document.title);
+    </script>
     <div class="transparency">This article was researched and written by VeritasNewsSi's AI Breaking News Bot under a facts-and-logic standard, with no human editor selecting or leaning stories. Claims are attributed to their sources, and confirmed facts are separated from developing claims. It will be updated as the story develops.</div>
   </div>
 
