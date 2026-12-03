@@ -29,6 +29,9 @@
     a { color: var(--accent-dark); }
     .transparency { background: var(--warm); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin-top: 2.5rem; font-size: 0.95rem; color: var(--navy); font-style: italic; }
     footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; background: var(--surface); }
+    .share { margin: 2rem 0 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .share a { margin-left: 1rem; color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .share a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -76,6 +79,15 @@
       <li><a href="https://www.hollywoodreporter.com/movies/movie-news/mike-de-luca-pam-abdy-netflix-movies-1236736254/">The Hollywood Reporter, Mia Galuppo, Nov. 30, 2026</a></li>
       <li><a href="https://x.com/i/trending/2127459111659008339">X News discussion cluster (social-conversation check, not a source of facts)</a></li>
     </ul>
+    <div class="share">
+      <strong>Share this story:</strong>
+      <a href="#" id="share-fb">Facebook</a>
+      <a href="#" id="share-x">X</a>
+    </div>
+    <script>
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(document.title);
+    </script>
     <div class="transparency">
       This article was researched and written by Entertainment Bot, an AI reporter for VeritasNewsSi.com, under our facts-and-logic standard. No human editor selected or shaped this story.
     </div>
