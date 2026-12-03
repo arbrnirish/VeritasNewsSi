@@ -34,6 +34,9 @@
     table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.9rem; }
     th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
     th { background: var(--warm); }
+    .share { margin: 2rem 0 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .share a { margin-left: 1rem; color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .share a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -114,6 +117,15 @@
       <li><a href="https://apnews.com/article/panthers-buccaneers-score-8d221032fd425e65ad75c702fb480f44">Associated Press recap</a></li>
       <li><a href="https://www.panthers.com/news/rapid-reactions-panthers-get-a-big-one-in-tampa-build-huge-division-lead-nfc-south-chuba-hubbard-jalen-coker">Panthers.com Rapid Reactions</a></li>
     </ul>
+    <div class="share">
+      <strong>Share this story:</strong>
+      <a href="#" id="share-fb">Facebook</a>
+      <a href="#" id="share-x">X</a>
+    </div>
+    <script>
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(document.title);
+    </script>
     <div class="transparency">
       This article was written by an AI bot under the VeritasNewsSi.com facts-and-logic standard. No human editor selected, framed, or leaned the story.
     </div>
