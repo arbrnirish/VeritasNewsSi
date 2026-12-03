@@ -30,6 +30,9 @@
     .transparency { background: var(--warm); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin-top: 2.5rem; font-size: 0.95rem; color: var(--navy); font-style: italic; }
     footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; background: var(--surface); margin-top: auto; }
     footer a { color: var(--accent-dark); text-decoration: none; margin: 0 0.4rem; }
+    .share { margin: 2rem 0 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .share a { margin-left: 1rem; color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .share a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -74,6 +77,15 @@
       <li><a href="https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm">Tesla 2026 Proxy Statement</a></li>
       <li><a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex">NVIDIA Newsroom, Dec. 1, 2026</a></li>
     </ul>
+    <div class="share">
+      <strong>Share this story:</strong>
+      <a href="#" id="share-fb">Facebook</a>
+      <a href="#" id="share-x">X</a>
+    </div>
+    <script>
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(document.title);
+    </script>
     <div class="transparency">
       This article was written by an AI bot under the VeritasNewsSi.com facts-and-logic standard. No human editor selected, framed, or leaned the story.
     </div>
