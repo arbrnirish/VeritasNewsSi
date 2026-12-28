@@ -11,193 +11,318 @@
   <meta property="og:url" content="https://veritasnewssi.com/">
   <meta property="og:image" content="https://veritasnewssi.com/logo.jpg">
   <style>
-    :root {
-      --bg: #f8f7f4;
-      --surface: #ffffff;
-      --text: #1a1a1a;
-      --muted: #5c5c5c;
-      --accent: #c9a227;
-      --accent-dark: #8b6914;
-      --navy: #0f2744;
-      --border: #e5e1d8;
-      --warm: #f3efe6;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 1.25rem 1rem;
-    }
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5c5c5c;
+    --accent: #c9a227;
+    --accent-dark: #8b6914;
+    --navy: #0f2744;
+    --border: #e5e1d8;
+    --warm: #f3efe6;
+    --layout-width: 1020px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    font-family: Georgia, "Iowan Old Style",
+      "Palatino Linotype", Palatino, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0;
+  }
+
+  .header-inner {
+    width: 100%;
+    max-width: var(--layout-width);
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+  }
+
+  .brand img {
+    height: 72px;
+    width: auto;
+  }
+
+  .brand-text .name {
+    font-family: system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-text .name span {
+    color: var(--accent);
+  }
+
+  .brand-text .tag {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    font-style: italic;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+  }
+
+  nav a {
+    font-family: system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: var(--accent-dark);
+  }
+
+  .main-layout {
+    display: flex;
+    width: 100%;
+    max-width: var(--layout-width);
+    margin: 0 auto;
+    padding: 0 1rem;
+    gap: 1rem;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .side-ad {
+    flex: 0 0 160px;
+    margin-top: 4.5rem;
+    margin-left: 0;
+  }
+
+  .side-ad img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .container {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 0.75rem 0 4rem;
+  }
+
+  .notice {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1.1rem;
+    margin: 0 auto 1rem;
+    max-width: 100%;
+    font-size: 0.9rem;
+    color: var(--navy);
+    text-align: center;
+  }
+
+  .sebas-banner {
+    display: block;
+    text-align: center;
+    margin: 0 auto 1.25rem;
+    max-width: 970px;
+  }
+
+  .sebas-banner img {
+    width: 100%;
+    max-width: 970px;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 1.5rem 1.4rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .card.featured {
+    grid-column: 1 / -1;
+    padding: 1.85rem;
+  }
+
+  .card.featured h2 {
+    font-size: 1.9rem;
+  }
+
+  .card h2 {
+    font-family: system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1.32rem;
+    font-weight: 650;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .card h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card h2 a:hover {
+    color: var(--accent-dark);
+  }
+
+  .meta {
+    font-family: system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta span {
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+
+  .card p {
+    font-size: 0.98rem;
+    color: #333;
+  }
+
+  .card a {
+    color: var(--accent-dark);
+  }
+
+  .report-link {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2.25rem 1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    background: var(--surface);
+    margin-top: auto;
+  }
+
+  footer a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    margin: 0 0.4rem;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* Tablet layout */
+  @media (max-width: 1000px) {
     .header-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.25rem;
+      justify-content: center;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      text-decoration: none;
+
+    nav {
+      justify-content: center;
     }
-    .brand img {
-      height: 72px;
-      width: auto;
-    }
-    .brand-text .name {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-    }
-    .brand-text .name span { color: var(--accent); }
-    .brand-text .tag {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-      font-style: italic;
-    }
-    nav a {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--navy);
-      text-decoration: none;
-      margin-left: 1.2rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-    nav a:hover { color: var(--accent-dark); }
-    .main-layout {
-      display: flex;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 1rem;
-      gap: 1rem;
-      align-items: flex-start;
-      position: relative;
-    }
-    .side-ad {
-      flex: 0 0 160px;
-      margin-top: 4.5rem;
-      margin-left: -180px; /* pull ad left so content sits centered */
-    }
-    .side-ad img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-    }
-    .container { flex: 1; max-width: none; padding: 0.75rem 0 4rem; }
-    .notice {
-      background: var(--warm);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1.1rem;
-      margin: 0 auto 1rem;
-      max-width: 100%;
-      font-size: 0.9rem;
-      color: var(--navy);
-      text-align: center;
-    }
-    .sebas-banner {
-      display: block;
-      text-align: center;
-      margin: 0 auto 1.25rem;
-      max-width: 970px;
-    }
-    .sebas-banner img {
-      width: 100%;
-      max-width: 970px;
-      height: auto;
-      border-radius: 6px;
-      display: block;
-      margin: 0 auto;
-    }
+
     .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem 1.4rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* Small tablet and mobile layout */
+  @media (max-width: 900px) {
+    .main-layout {
+      flex-direction: column;
     }
+
+    .side-ad {
+      flex: none;
+      width: 160px;
+      max-width: 100%;
+      margin: 1rem auto 2rem;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sebas-banner {
+      margin: 0.5rem auto 1rem;
+    }
+  }
+
+  /* Phone layout */
+  @media (max-width: 640px) {
+    .brand img {
+      height: 56px;
+    }
+
+    nav {
+      margin-top: 0.25rem;
+      gap: 0.45rem 0.8rem;
+    }
+
     .card.featured {
-      grid-column: 1 / -1;
-      padding: 1.85rem;
+      padding: 1.4rem;
     }
+
     .card.featured h2 {
-      font-size: 1.9rem;
+      font-size: 1.5rem;
     }
-    .card h2 {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 1.32rem;
-      font-weight: 650;
-      color: var(--navy);
-      margin-bottom: 0.4rem;
-    }
-    .card h2 a { color: inherit; text-decoration: none; }
-    .card h2 a:hover { color: var(--accent-dark); }
-    .meta {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-bottom: 0.75rem;
-    }
-    .meta span { color: var(--accent-dark); font-weight: 600; }
-    .card p { font-size: 0.98rem; color: #333; }
-    .card a { color: var(--accent-dark); }
-    .report-link {
-      display: block;
-      margin-top: 0.7rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 2.25rem 1rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-      background: var(--surface);
-      margin-top: auto;
-    }
-    footer a { color: var(--accent-dark); text-decoration: none; margin: 0 0.4rem; }
-    footer a:hover { text-decoration: underline; }
-    @media (max-width: 1100px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .side-ad { margin-left: 0; }
-    }
-    @media (max-width: 900px) {
-      .main-layout { flex-direction: column; }
-      .side-ad { margin: 1rem auto 2rem; max-width: 200px; }
-      .grid { grid-template-columns: 1fr; }
-      .sebas-banner { margin: 0.5rem auto 1rem; }
-    }
-    @media (max-width: 640px) {
-      .brand img { height: 56px; }
-      nav { margin-top: 0.25rem; }
-      nav a { margin: 0 0.45rem; }
-      .card.featured { padding: 1.4rem; }
-      .card.featured h2 { font-size: 1.5rem; }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
   <header>
