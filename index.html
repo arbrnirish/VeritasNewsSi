@@ -55,7 +55,7 @@
     width: 100%;
     max-width: 1500px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 1rem 0 calc(1rem + 160px + 1rem); /* offset so logo aligns with right edge of Glytch ad */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -270,6 +270,7 @@
   @media (max-width: 1000px) {
     .header-inner {
       justify-content: center;
+      padding-left: 1rem;
     }
 
     nav {
@@ -292,6 +293,10 @@
       width: 160px;
       max-width: 100%;
       margin: 1rem auto 2rem;
+    }
+
+    .header-inner {
+      padding-left: 1rem;
     }
 
     .grid {
