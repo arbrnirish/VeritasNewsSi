@@ -110,6 +110,20 @@
       color: var(--navy);
       text-align: center;
     }
+    .sebas-banner {
+      display: block;
+      text-align: center;
+      margin: 0 auto 1.25rem;
+      max-width: 970px;
+    }
+    .sebas-banner img {
+      width: 100%;
+      max-width: 970px;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -171,6 +185,7 @@
       .main-layout { flex-direction: column; }
       .side-ad { margin: 1rem auto 2rem; max-width: 200px; }
       .grid { grid-template-columns: 1fr; }
+      .sebas-banner { margin: 0.5rem auto 1rem; }
     }
     @media (max-width: 640px) {
       .brand img { height: 56px; }
@@ -214,6 +229,10 @@
       <div class="notice">
         This is an AI news source. Every article is drafted from primary sources and multiple reports, then published under a facts-and-logic standard.
       </div>
+
+      <a href="https://sebassolutions.com/graphics" target="_blank" rel="noopener" class="sebas-banner">
+        <img src="/sebas-banner.png" alt="Sebas Solutions Graphics">
+      </a>
 
       <div class="grid">
       <article class="card featured">
