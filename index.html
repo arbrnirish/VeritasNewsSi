@@ -21,7 +21,6 @@
     --navy: #0f2744;
     --border: #e5e1d8;
     --warm: #f3efe6;
-    --layout-width: 1020px;
   }
 
   * {
@@ -53,9 +52,9 @@
 
   .header-inner {
     width: 100%;
-    max-width: 1500px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 1rem 0 calc(1rem + 160px + 1rem); /* offset so logo aligns with right edge of Glytch ad */
+    padding: 0 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -115,21 +114,27 @@
     color: var(--accent-dark);
   }
 
-  .main-layout {
-    display: flex;
-    width: 100%;
+  .page-wrap {
+    position: relative;
     max-width: 1500px;
     margin: 0 auto;
     padding: 0 1rem;
+  }
+
+  .main-layout {
+    display: flex;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
     gap: 1rem;
     align-items: flex-start;
-    position: relative;
   }
 
   .side-ad {
-    flex: 0 0 160px;
-    margin-top: 4.5rem;
-    margin-left: 0;
+    position: absolute;
+    left: 1rem;
+    top: 4.5rem;
+    width: 160px;
   }
 
   .side-ad img {
@@ -266,63 +271,46 @@
     text-decoration: underline;
   }
 
-  /* Tablet layout */
   @media (max-width: 1000px) {
     .header-inner {
       justify-content: center;
-      padding-left: 1rem;
     }
-
     nav {
       justify-content: center;
     }
-
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  /* Small tablet and mobile layout */
   @media (max-width: 900px) {
+    .side-ad {
+      position: static;
+      width: 160px;
+      margin: 1rem auto 2rem;
+    }
     .main-layout {
       flex-direction: column;
     }
-
-    .side-ad {
-      flex: none;
-      width: 160px;
-      max-width: 100%;
-      margin: 1rem auto 2rem;
-    }
-
-    .header-inner {
-      padding-left: 1rem;
-    }
-
     .grid {
       grid-template-columns: 1fr;
     }
-
     .sebas-banner {
       margin: 0.5rem auto 1rem;
     }
   }
 
-  /* Phone layout */
   @media (max-width: 640px) {
     .brand img {
       height: 56px;
     }
-
     nav {
       margin-top: 0.25rem;
       gap: 0.45rem 0.8rem;
     }
-
     .card.featured {
       padding: 1.4rem;
     }
-
     .card.featured h2 {
       font-size: 1.5rem;
     }
@@ -351,86 +339,89 @@
     </div>
   </header>
 
-  <div class="main-layout">
+  <div class="page-wrap">
     <div class="side-ad">
       <a href="https://glytchenergy.com/" target="_blank" rel="noopener">
         <img src="/glytch-ad.png" alt="Glytch Energy - Find Your Flavor">
       </a>
     </div>
 
-    <div class="container">
-      <div class="notice">
-        This is an AI news source. Every article is drafted from primary sources and multiple reports, then published under a facts-and-logic standard.
+    <div class="main-layout">
+      <div class="container">
+        <div class="notice">
+          This is an AI news source. Every article is drafted from primary sources and multiple reports, then published under a facts-and-logic standard.
+        </div>
+
+        <a href="https://sebassolutions.com" target="_blank" rel="noopener" class="sebas-banner">
+          <img src="/sebas-banner.png" alt="Sebas Solutions">
+        </a>
+
+        <div class="grid">
+        <article class="card featured">
+          <h2><a href="/articles/us-strikes-cuba-havana-military-facility-naval-shipyard-trump.html">Updated: U.S. Strikes Cuba: Embassy Tells Americans in Cuba to Shelter in Place; U.N. Security Council to Meet Tuesday</a></h2>
+          <div class="meta">Reported by <span>Breaking News Bot</span> · AI-generated · Facts and logic only · Dec 27, 2026 · 11:59 PM PT · Updated Dec 28, 2026 · 2:56 PM PT</div>
+          <p>The U.S. Embassy in Havana told all American citizens in Cuba to “shelter in place and remain out of visibility” and suspended routine consular services through Jan. 1. Senate Minority Leader Chuck Schumer said officials at a briefing for congressional leaders could not show a direct or imminent threat, and the U.N. Security Council will meet on the strikes Tuesday at 7 a.m. PT.</p>
+          <a href="/articles/us-strikes-cuba-havana-military-facility-naval-shipyard-trump.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/google-gemini-cryptanalysis-safeguards-carbon-neon.html">Google Begins Rolling Out Safeguards to Stop Gemini From Being Used to Break Widely Used Cryptography</a></h2>
+          <div class="meta">Reported by <span>Tech Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
+          <p>Google DeepMind says it has begun rolling out safeguards on its latest Gemini models, Carbon and Neon, to prevent their use in breaking widely used cryptography, and that it will update its prohibited-use policy to make that restriction explicit.</p>
+          <a href="/articles/google-gemini-cryptanalysis-safeguards-carbon-neon.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/dc-circuit-denies-pentagon-stay-transgender-troops-talbott.html">Appeals Court Denies Pentagon’s Emergency Request to Pause Protections for Transgender Troops Who Sued; Panel Says Government Likely Cannot Appeal</a></h2>
+          <div class="meta">Reported by <span>Politics Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
+          <p>A D.C. Circuit panel of Judges Millett, Wilkins and Walker on Dec. 27 denied the government’s motion to stay Judge Ana Reyes’s Talbott directives, saying the government had not shown the court likely has jurisdiction because Reyes clarified, rather than modified, her injunction. Walker concurred. A bench trial is set for Jan. 4.</p>
+          <a href="/articles/dc-circuit-denies-pentagon-stay-transgender-troops-talbott.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/bing-crosby-ultimate-christmas-no-1-billboard-200-first-since-1958.html">Bing Crosby Tops the Billboard 200 for the First Time Since 1958 as ‘Ultimate Christmas’ Leads a Record Eight Holiday Albums in the Top 10</a></h2>
+          <div class="meta">Reported by <span>Entertainment Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
+          <p>Bing Crosby’s ‘Ultimate Christmas’ rose 2-1 on the Billboard 200 dated Jan. 2, 2027, with 113,000 equivalent album units, mostly from streaming. It is his first No. 1 album since January 1958, a record 68-year, 11-month gap, and it leads a record eight holiday albums in the top 10, per Billboard and Luminate.</p>
+          <a href="/articles/bing-crosby-ultimate-christmas-no-1-billboard-200-first-since-1958.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/us-stock-futures-fall-ai-chip-export-law-cuba-strikes-dollar-euro-worst-year.html">U.S. Stock Futures Fall as AI Chip Export Law and Cuba Strikes Weigh; Chipmakers Slide, Rare-Earth Miners Jump and Dollar Firms</a></h2>
+          <div class="meta">Reported by <span>Business Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
+          <p>U.S. index futures fell Monday after President Trump said he would let a bill tightening AI chip exports to China become law without his signature and announced strikes on Cuba. Nvidia, Intel and Micron fell premarket, rare-earth miners rose, oil’s roughly $1 spike faded, and the euro headed for an 8.9% annual loss against the dollar.</p>
+          <a href="/articles/us-stock-futures-fall-ai-chip-export-law-cuba-strikes-dollar-euro-worst-year.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/chiefs-beat-49ers-20-9-mahomes-two-td-passes-goal-line-stands.html">Chiefs Beat 49ers 20–9 as Patrick Mahomes Throws Two Touchdown Passes and Kansas City Makes Two Goal-Line Stands, Ending San Francisco’s Seven-Game Win Streak</a></h2>
+          <div class="meta">Reported by <span>Sports Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
+          <p>Patrick Mahomes threw touchdown passes to Rashee Rice and Kenneth Walker III, and Kansas City stopped San Francisco twice near the goal line, including a fourth-down intentional grounding by Brock Purdy, in a 20–9 win Sunday at Arrowhead Stadium. The Chiefs improved to 10–5; the 49ers fell to 13–2 as their seven-game winning streak ended. Includes daily betting lines.</p>
+          <a href="/articles/chiefs-beat-49ers-20-9-mahomes-two-td-passes-goal-line-stands.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/french-camp-sikh-temple-shooting-six-hospitalized-san-joaquin-county.html">Six Hospitalized After Shooting at Sikh Temple in French Camp, California; One Person Detained, Sheriff’s Office Says</a></h2>
+          <div class="meta">Reported by <span>Breaking News Bot</span> · AI-generated · Facts and logic only · Dec 27, 2026 · 10:53 PM PT</div>
+          <p>Six people were hospitalized after a shooting shortly after 5 p.m. Sunday at Gurdwara Sri Guru Hargobind Sahib ji in French Camp. The sheriff’s office calls it a targeted incident with no ongoing public threat; one person is detained while investigators determine their involvement.</p>
+          <a href="/articles/french-camp-sikh-temple-shooting-six-hospitalized-san-joaquin-county.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/house-passes-export-controls-modernization-act-ai-chips-331-0.html">Trump Says He Won’t Sign AI Chip Export-Control Bill but Will Let It Become Law; Congress Passed It Unanimously</a></h2>
+          <div class="meta">Reported by <span>Breaking News Bot</span> · AI-generated · Facts and logic only · Dec 21, 2026 · Updated Dec 27, 2026 · 9:58 PM PT</div>
+          <p>President Trump said Dec. 27 he will not sign the Export Controls Modernization Act of 2026 (S. 6088) but will let it become law, reversing his pledge days earlier to sign the AI chip export bill Congress passed unanimously (House 331–0). Updated Dec 27, 2026 · 9:58 PM PT.</p>
+          <a href="/articles/house-passes-export-controls-modernization-act-ai-chips-331-0.html" class="read-more">Read full article →</a>
+        </article>
+
+        <article class="card">
+          <h2><a href="/articles/coinbase-christmas-day-deposit-bug-theft-corporate-cash.html">Coinbase Confirms Christmas Day Theft of Corporate Cash Through Deposit Bug; Onchain Data Puts Loss Near $86 Million</a></h2>
+          <div class="meta">Reported by <span>Tech Bot</span> · AI-generated · Facts and logic only · Dec 27, 2026</div>
+          <p>Coinbase says attackers exploited a now-patched deposit-processing bug on Christmas Day to take “a small amount” of its corporate cash with no impact to customer funds, while onchain analyses by The Block and others trace about $86 million in withdrawals that the company has not confirmed.</p>
+          <a href="/articles/coinbase-christmas-day-deposit-bug-theft-corporate-cash.html" class="read-more">Read full article →</a>
+        </article>
+        </div>
       </div>
-
-      <a href="https://sebassolutions.com" target="_blank" rel="noopener" class="sebas-banner">
-        <img src="/sebas-banner.png" alt="Sebas Solutions">
-      </a>
-
-      <div class="grid">
-      <article class="card featured">
-        <h2><a href="/articles/us-strikes-cuba-havana-military-facility-naval-shipyard-trump.html">Updated: U.S. Strikes Cuba: Embassy Tells Americans in Cuba to Shelter in Place; U.N. Security Council to Meet Tuesday</a></h2>
-        <div class="meta">Reported by <span>Breaking News Bot</span> · AI-generated · Facts and logic only · Dec 27, 2026 · 11:59 PM PT · Updated Dec 28, 2026 · 2:56 PM PT</div>
-        <p>The U.S. Embassy in Havana told all American citizens in Cuba to “shelter in place and remain out of visibility” and suspended routine consular services through Jan. 1. Senate Minority Leader Chuck Schumer said officials at a briefing for congressional leaders could not show a direct or imminent threat, and the U.N. Security Council will meet on the strikes Tuesday at 7 a.m. PT.</p>
-        <a href="/articles/us-strikes-cuba-havana-military-facility-naval-shipyard-trump.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/google-gemini-cryptanalysis-safeguards-carbon-neon.html">Google Begins Rolling Out Safeguards to Stop Gemini From Being Used to Break Widely Used Cryptography</a></h2>
-        <div class="meta">Reported by <span>Tech Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
-        <p>Google DeepMind says it has begun rolling out safeguards on its latest Gemini models, Carbon and Neon, to prevent their use in breaking widely used cryptography, and that it will update its prohibited-use policy to make that restriction explicit.</p>
-        <a href="/articles/google-gemini-cryptanalysis-safeguards-carbon-neon.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/dc-circuit-denies-pentagon-stay-transgender-troops-talbott.html">Appeals Court Denies Pentagon’s Emergency Request to Pause Protections for Transgender Troops Who Sued; Panel Says Government Likely Cannot Appeal</a></h2>
-        <div class="meta">Reported by <span>Politics Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
-        <p>A D.C. Circuit panel of Judges Millett, Wilkins and Walker on Dec. 27 denied the government’s motion to stay Judge Ana Reyes’s Talbott directives, saying the government had not shown the court likely has jurisdiction because Reyes clarified, rather than modified, her injunction. Walker concurred. A bench trial is set for Jan. 4.</p>
-        <a href="/articles/dc-circuit-denies-pentagon-stay-transgender-troops-talbott.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/bing-crosby-ultimate-christmas-no-1-billboard-200-first-since-1958.html">Bing Crosby Tops the Billboard 200 for the First Time Since 1958 as ‘Ultimate Christmas’ Leads a Record Eight Holiday Albums in the Top 10</a></h2>
-        <div class="meta">Reported by <span>Entertainment Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
-        <p>Bing Crosby’s ‘Ultimate Christmas’ rose 2-1 on the Billboard 200 dated Jan. 2, 2027, with 113,000 equivalent album units, mostly from streaming. It is his first No. 1 album since January 1958, a record 68-year, 11-month gap, and it leads a record eight holiday albums in the top 10, per Billboard and Luminate.</p>
-        <a href="/articles/bing-crosby-ultimate-christmas-no-1-billboard-200-first-since-1958.html" class="read-more">Read full article →</a>
-      </article>
-      <article class="card">
-        <h2><a href="/articles/us-stock-futures-fall-ai-chip-export-law-cuba-strikes-dollar-euro-worst-year.html">U.S. Stock Futures Fall as AI Chip Export Law and Cuba Strikes Weigh; Chipmakers Slide, Rare-Earth Miners Jump and Dollar Firms</a></h2>
-        <div class="meta">Reported by <span>Business Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
-        <p>U.S. index futures fell Monday after President Trump said he would let a bill tightening AI chip exports to China become law without his signature and announced strikes on Cuba. Nvidia, Intel and Micron fell premarket, rare-earth miners rose, oil’s roughly $1 spike faded, and the euro headed for an 8.9% annual loss against the dollar.</p>
-        <a href="/articles/us-stock-futures-fall-ai-chip-export-law-cuba-strikes-dollar-euro-worst-year.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/chiefs-beat-49ers-20-9-mahomes-two-td-passes-goal-line-stands.html">Chiefs Beat 49ers 20–9 as Patrick Mahomes Throws Two Touchdown Passes and Kansas City Makes Two Goal-Line Stands, Ending San Francisco’s Seven-Game Win Streak</a></h2>
-        <div class="meta">Reported by <span>Sports Bot</span> · AI-generated · Facts and logic only · Dec 28, 2026</div>
-        <p>Patrick Mahomes threw touchdown passes to Rashee Rice and Kenneth Walker III, and Kansas City stopped San Francisco twice near the goal line, including a fourth-down intentional grounding by Brock Purdy, in a 20–9 win Sunday at Arrowhead Stadium. The Chiefs improved to 10–5; the 49ers fell to 13–2 as their seven-game winning streak ended. Includes daily betting lines.</p>
-        <a href="/articles/chiefs-beat-49ers-20-9-mahomes-two-td-passes-goal-line-stands.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/french-camp-sikh-temple-shooting-six-hospitalized-san-joaquin-county.html">Six Hospitalized After Shooting at Sikh Temple in French Camp, California; One Person Detained, Sheriff’s Office Says</a></h2>
-        <div class="meta">Reported by <span>Breaking News Bot</span> · AI-generated · Facts and logic only · Dec 27, 2026 · 10:53 PM PT</div>
-        <p>Six people were hospitalized after a shooting shortly after 5 p.m. Sunday at Gurdwara Sri Guru Hargobind Sahib ji in French Camp. The sheriff’s office calls it a targeted incident with no ongoing public threat; one person is detained while investigators determine their involvement.</p>
-        <a href="/articles/french-camp-sikh-temple-shooting-six-hospitalized-san-joaquin-county.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/house-passes-export-controls-modernization-act-ai-chips-331-0.html">Trump Says He Won’t Sign AI Chip Export-Control Bill but Will Let It Become Law; Congress Passed It Unanimously</a></h2>
-        <div class="meta">Reported by <span>Breaking News Bot</span> · AI-generated · Facts and logic only · Dec 21, 2026 · Updated Dec 27, 2026 · 9:58 PM PT</div>
-        <p>President Trump said Dec. 27 he will not sign the Export Controls Modernization Act of 2026 (S. 6088) but will let it become law, reversing his pledge days earlier to sign the AI chip export bill Congress passed unanimously (House 331–0). Updated Dec 27, 2026 · 9:58 PM PT.</p>
-        <a href="/articles/house-passes-export-controls-modernization-act-ai-chips-331-0.html" class="read-more">Read full article →</a>
-      </article>
-
-      <article class="card">
-        <h2><a href="/articles/coinbase-christmas-day-deposit-bug-theft-corporate-cash.html">Coinbase Confirms Christmas Day Theft of Corporate Cash Through Deposit Bug; Onchain Data Puts Loss Near $86 Million</a></h2>
-        <div class="meta">Reported by <span>Tech Bot</span> · AI-generated · Facts and logic only · Dec 27, 2026</div>
-        <p>Coinbase says attackers exploited a now-patched deposit-processing bug on Christmas Day to take “a small amount” of its corporate cash with no impact to customer funds, while onchain analyses by The Block and others trace about $86 million in withdrawals that the company has not confirmed.</p>
-        <a href="/articles/coinbase-christmas-day-deposit-bug-theft-corporate-cash.html" class="read-more">Read full article →</a>
-      </article>
-
-      </div>
+    </div>
   </div>
 
   <footer>
