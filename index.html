@@ -39,13 +39,14 @@
       padding: 1.25rem 1rem;
     }
     .header-inner {
-      max-width: 1500px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1.25rem;
+      padding-left: 176px; /* offset to align with content column (ad + gap) */
       padding-right: 0;
     }
     .brand {
@@ -181,12 +182,14 @@
     footer a:hover { text-decoration: underline; }
     @media (max-width: 1100px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
+      .header-inner { padding-left: 0; max-width: 1500px; }
     }
     @media (max-width: 900px) {
       .main-layout { flex-direction: column; }
       .side-ad { margin: 1rem auto 2rem; max-width: 200px; }
       .grid { grid-template-columns: 1fr; }
       .sebas-banner { margin: 0.5rem auto 1rem; }
+      .header-inner { padding-left: 0; }
     }
     @media (max-width: 640px) {
       .brand img { height: 56px; }
